@@ -1,0 +1,151 @@
+# =============================================================================
+# Cloud IAM Secure Access - Terraform Variables Template
+# =============================================================================
+# Copy this file to terraform.tfvars and update values for your environment
+
+# -----------------------------------------------------------------------------
+# General Configuration
+# -----------------------------------------------------------------------------
+
+project_name = "iam-secure-access"
+environment  = "dev"  # dev, staging, or production
+aws_region   = "us-east-1"
+dr_region    = "us-west-2"
+owner        = "security-team"
+
+# Additional tags for all resources
+tags = {
+  Project     = "Cloud-IAM-Secure-Access"
+  CostCenter  = "security-operations"
+  Compliance  = "SOC2"
+}
+
+# -----------------------------------------------------------------------------
+# IAM Role Configuration
+# -----------------------------------------------------------------------------
+
+# AWS account IDs that can assume roles (cross-account access)
+trusted_account_ids = [
+  # "123456789012",  # Production account
+  # "234567890123",  # Development account
+]
+
+# Regions where IAM actions are allowed
+allowed_regions = [
+  "us-east-1",
+  "us-west-2",
+  "eu-west-1"
+]
+
+# AWS services that are restricted
+restricted_services = [
+  "aws-marketplace",
+  "lightsail"
+]
+
+# ARNs of resources requiring additional protection
+sensitive_resource_arns = [
+  # "arn:aws:s3:::sensitive-data-bucket",
+  # "arn:aws:dynamodb:us-east-1:123456789012:table/sensitive-table"
+]
+
+# -----------------------------------------------------------------------------
+# Cognito Configuration (Token-Based Authentication)
+# -----------------------------------------------------------------------------
+
+# Password policy (NIST 800-63B compliant)
+password_policy = {
+  minimum_length                   = 14
+  require_lowercase                = true
+  require_numbers                  = true
+  require_symbols                  = true
+  require_uppercase                = true
+  temporary_password_validity_days = 7
+}
+
+# MFA configuration: "OFF", "ON", or "OPTIONAL"
+mfa_configuration = "ON"
+
+# OAuth 2.0 callback URLs (add your application URLs)
+cognito_callback_urls = [
+  "https://localhost:3000/callback",
+  "https://app.yourdomain.com/callback"
+]
+
+# OAuth 2.0 logout URLs
+cognito_logout_urls = [
+  "https://localhost:3000/logout",
+  "https://app.yourdomain.com/logout"
+]
+
+# Token validity settings
+access_token_validity  = 60   # minutes
+id_token_validity      = 60   # minutes
+refresh_token_validity = 30   # days
+
+# Enable custom authentication Lambda triggers
+enable_custom_auth_triggers = false
+
+# -----------------------------------------------------------------------------
+# SSO Configuration (IAM Identity Center)
+# -----------------------------------------------------------------------------
+
+# Enable AWS IAM Identity Center integration
+enable_sso = false
+
+# SSO instance ARN (get from IAM Identity Center console)
+sso_instance_arn = ""
+# Example: "arn:aws:sso:::instance/ssoins-1234567890abcdef"
+
+# Identity Store ID (get from IAM Identity Center console)
+identity_store_id = ""
+# Example: "d-1234567890"
+
+# Custom SSO permission sets (optional - defaults are created if empty)
+sso_permission_sets = {
+  # admin = {
+  #   name             = "CustomAdminAccess"
+  #   description      = "Custom admin access with restrictions"
+  #   session_duration = "PT1H"
+  #   managed_policies = ["arn:aws:iam::aws:policy/AdministratorAccess"]
+  #   inline_policy    = ""
+  # }
+}
+
+# SAML provider configurations for external IdPs
+saml_providers = {
+  # okta = {
+  #   name              = "OktaSAML"
+  #   metadata_document = file("${path.module}/saml/okta-metadata.xml")
+  #   assume_role_policy = ""
+  # }
+  # azure_ad = {
+  #   name              = "AzureAD"
+  #   metadata_document = file("${path.module}/saml/azure-metadata.xml")
+  #   assume_role_policy = ""
+  # }
+}
+
+# -----------------------------------------------------------------------------
+# MFA Configuration
+# -----------------------------------------------------------------------------
+
+# Enforce MFA for AWS Console access
+enforce_mfa_for_console = true
+
+# Enforce MFA for API/CLI access
+enforce_mfa_for_api = true
+
+# Allowed MFA device types: "virtual", "hardware", "sms"
+allowed_mfa_devices = ["virtual", "hardware"]
+
+# Grace period (hours) for new users to set up MFA
+mfa_grace_period_hours = 24
+
+# -----------------------------------------------------------------------------
+# Logging Configuration
+# -----------------------------------------------------------------------------
+
+# CloudWatch Logs retention period (days)
+# Valid values: 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1827, 3653
+log_retention_days = 365

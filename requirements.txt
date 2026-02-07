@@ -1,0 +1,34 @@
+# Cloud IAM Secure Access - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# AWS SDK
+boto3>=1.34.0
+botocore>=1.34.0
+
+# JWT handling
+PyJWT>=2.8.0
+cryptography>=41.0.0
+
+# CLI and utilities
+argparse>=1.4.0
+python-dateutil>=2.8.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+moto>=4.2.0  # AWS mocking library
+
+# Linting and formatting
+black>=23.0.0
+flake8>=6.1.0
+mypy>=1.7.0
+
+# Documentation
+mkdocs>=1.5.0
+mkdocs-material>=9.4.0
+
+# Optional: CloudFormation linting
+cfn-lint>=0.83.0
+
+# Optional: Terraform validation
+checkov>=3.1.0
